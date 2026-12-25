@@ -1,412 +1,75 @@
-<!doctype html>
-<html lang="tr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ozancan Direk - Portfolio</title>
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <div class="loader" id="loader">
-      <div class="loader-text">OD</div>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ozancan Direk, software developer</title>
+<meta name="description" content="Software developer in Istanbul working with Java, Spring Boot, .NET and React. Two internships at HDI Sigorta.">
+<meta property="og:title" content="Ozancan Direk, software developer">
+<meta property="og:description" content="Software developer in Istanbul working with Java, Spring Boot, .NET and React. Two internships at HDI Sigorta.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ozancandirek.github.io/">
+<link rel="alternate" hreflang="en" href="https://ozancandirek.github.io/">
+<link rel="alternate" hreflang="tr" href="https://ozancandirek.github.io/tr/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+<nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<a class="lang" href="tr/" lang="tr" hreflang="tr">Türkçe</a>
+</header>
+<main id="main">
+<section class="wrap intro">
+<h1>Ozancan Direk</h1>
+<p class="lead">I’m a software developer in Istanbul. I build backend systems with Java and .NET, and the React interfaces that sit on top of them.</p>
+<p class="sub">Final-year Management Information Systems student at Işık University, with two internships at HDI Sigorta. Looking for a junior backend or full stack role.</p>
+<p class="links"><a href="mailto:ozandirek820@gmail.com">ozandirek820@gmail.com</a><a href="https://github.com/OzancanDirek">GitHub</a><a href="https://www.linkedin.com/in/ozancan-direk-b12177266/">LinkedIn</a></p>
+</section>
 
-    <div class="scroll-progress" id="scrollProgress"></div>
+<section id="work" class="wrap">
+<h2>Selected work</h2>
+<article class="project">
+<div class="text"><h3>Smart Insurance Platform</h3><p>When a claim comes in, someone has to check that the right documents are attached and that they are what they say they are. This platform takes that first pass.</p><p>While testing it I changed an ID in a URL and could open a file assigned to someone else. I closed that gap by checking ownership in the controller, service and repository layers.</p>
+<p class="stack">Java, Spring Boot, PostgreSQL, Elasticsearch, MinIO, Tesseract, React</p><p class="links"><a href="https://github.com/OzancanDirek/Smart-Insurance-Platform">Source code</a></p></div>
+<div class="figure panel"><h4>What happens when a document is uploaded</h4>
+<ol class="steps"><li><b>Store</b><span>The file goes to MinIO under a generated name.</span></li><li><b>Read</b><span>Tesseract extracts the text.</span></li><li><b>Classify</b><span>The text decides the document type.</span></li><li><b>Score</b><span>Empty text, very short text and duplicates raise the risk score.</span></li><li><b>Index</b><span>The text becomes searchable in Elasticsearch.</span></li></ol>
+<h4>Claim status</h4><ol class="status"><li>Draft</li><li>Pending</li><li>In review</li><li>Approved or rejected</li></ol></div>
+</article>
+<article class="project">
+<div class="text"><h3>Aegis</h3><p>A disaster relief coordination system I started after seeing how poor coordination slowed relief following earthquakes in Türkiye. It brings aid requests, volunteers, teams and warehouse stock into one place.</p><p>Each role gets its own dashboard, every operation is written to an audit log, and the risk map shows live earthquake data from the Kandilli Observatory. The backend exposes more than 70 REST endpoints.</p>
+<p class="stack">Java 21, Spring Boot, MySQL, React, Leaflet</p><p class="links"><a href="https://github.com/OzancanDirek/AegisBackend">Backend code</a><a href="https://github.com/OzancanDirek/AegisFrontend">Frontend code</a></p></div>
+<figure class="figure"><a href="img/aegis-map.jpg"><img src="img/aegis-map.jpg" width="1389" height="734" loading="lazy" alt="Aegis risk map of Türkiye with provinces coloured by earthquake risk and a panel for Malatya"></a><figcaption>The risk map. The panel shows the selected province, here Malatya.</figcaption></figure>
+</article>
+<article class="project">
+<div class="text"><h3>MultiShop</h3><p>An e-commerce system split into eight services behind an API gateway. I built it while following a 56-hour course by Murat Yücedağ, to learn how services are separated and how they talk to each other.</p><p>Services use the database that suits them, and the order service follows Onion Architecture with CQRS.</p>
+<p class="stack">ASP.NET Core, Docker, RabbitMQ, SignalR, IdentityServer</p><p class="links"><a href="https://github.com/OzancanDirek/MultiShop-">Source code</a></p></div>
+<div class="figure panel"><h4>Requests enter through one gateway</h4><p class="gateway">Ocelot API gateway</p>
+<ul class="services"><li><b>Catalog</b><span>MongoDB</span></li><li><b>Basket</b><span>Redis</span></li><li><b>Order</b><span>SQL Server, CQRS</span></li><li><b>Discount</b><span>SQL Server, Dapper</span></li><li><b>Cargo</b><span>SQL Server</span></li><li><b>Comment</b><span>SQL Server</span></li><li><b>Payment</b><span>Web API</span></li><li><b>Message</b><span>PostgreSQL</span></li></ul></div>
+</article>
+<h3 class="more">Also built</h3>
+<ul class="small"><li><h4>Randevia</h4><p>Appointment system written for my barber, whose old one kept freezing. It was the first product I took live for a real business.</p><p class="stack">Java, Spring Boot, React, MySQL</p><p class="links"><a href="https://github.com/OzancanDirek/hairstyle-appointment-backend">Backend code</a><a href="https://github.com/OzancanDirek/hairstyle-appointment-web">Frontend code</a></p></li><li><h4>QR order management</h4><p>Guests order from the table by scanning a code. The order appears on the restaurant’s screen without a page refresh.</p><p class="stack">ASP.NET Core, SignalR, EF Core, SQL Server</p><p class="links"><a href="https://github.com/OzancanDirek/SignalRQRMenu">Source code</a></p></li><li><h4>Mobile games</h4><p>I develop and publish my own games, including Bossy Blobs and Revelora.</p><p class="stack">iOS</p></li></ul>
+</section>
 
-    <!-- Cursor sadece desktop için yüklenecek -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
-
-    <!-- Canvas sadece desktop için -->
-    <canvas id="particles-canvas"></canvas>
-
-    <nav>
-      <div class="logo">OZANCAN DIREK</div>
-      <button
-        class="mobile-menu-toggle"
-        id="mobileMenuToggle"
-        aria-label="Menu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#hero">Home Page</a></li>
-        <li><a href="#about">About Me</a></li>
-        <li><a href="#hobbies">Hobbies</a></li>
-        <li><a href="#interests">Interests</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
-        <span class="theme-icon">🌙</span>
-      </button>
-    </nav>
-
-    <section id="hero">
-      <div class="grid-background"></div>
-      <!-- Floating shapes sayısı azaltıldı -->
-      <div class="floating-shapes">
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
-      </div>
-      <div class="container hero-content">
-        <h1 class="hero-title">
-          <div class="line"><span id="scrambleText1">OZANCAN</span></div>
-          <div class="line"><span id="scrambleText2">DIREK</span></div>
-        </h1>
-        <p class="hero-subtitle">
-          <span id="typingText">MIS | Full Stack Developer</span>
-        </p>
-        <div class="hero-cta">
-          <a href="#about" class="cta-button cta-primary magnetic-btn"
-            ><span>About Me</span></a
-          >
-          <a href="#contact" class="cta-button cta-secondary magnetic-btn"
-            ><span>Contact Us</span></a
-          >
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-text reveal-element">
-            <h2>About Me</h2>
-            <p>
-              Hi! I'm Ozan. I am an MIS student and an enthusiastic
-              <span style="color: var(--gold)">Full Stack Developer</span>
-              .
-            </p>
-            <p>
-              Coding is not just a job for me, it's a passion. Every day, I
-              learn new technologies, develop projects, and constantly improve
-              myself.
-            </p>
-            <p>
-              This site is my digital identity—a reflection of my hobbies,
-              interests, and outlook on life. Go ahead, take a look if you like!
-            </p>
-            <div class="skills-container">
-              <div class="skill-item reveal-element">
-                <div class="skill-name">Frontend Development</div>
-                <div class="skill-bar">
-                  <div class="skill-progress" style="width: 85%"></div>
-                </div>
-              </div>
-              <div class="skill-item reveal-element">
-                <div class="skill-name">Backend Development</div>
-                <div class="skill-bar">
-                  <div class="skill-progress" style="width: 95%"></div>
-                </div>
-              </div>
-              <div class="skill-item reveal-element">
-                <div class="skill-name">Database Management</div>
-                <div class="skill-bar">
-                  <div class="skill-progress" style="width: 75%"></div>
-                </div>
-              </div>
-              <div class="skill-item reveal-element">
-                <div class="skill-name">UI/UX Design</div>
-                <div class="skill-bar">
-                  <div class="skill-progress" style="width: 75%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="about-visual reveal-element">
-            <div class="code-window">
-              <div class="window-header">
-                <div class="window-buttons">
-                  <span class="btn red"></span><span class="btn yellow"></span
-                  ><span class="btn green"></span>
-                </div>
-                <div class="window-title">developer.js</div>
-              </div>
-              <div class="code-content">
-                <div class="code-line">
-                  <span class="keyword">const</span>
-                  <span class="variable">developer</span> = {
-                </div>
-                <div class="code-line" style="margin-left: 20px">
-                  <span class="property">name</span>:
-                  <span class="string">"Ozancan Direk"</span>,
-                </div>
-                <div class="code-line" style="margin-left: 20px">
-                  <span class="property">role</span>:
-                  <span class="string">"Full Stack Developer"</span>,
-                </div>
-                <div class="code-line" style="margin-left: 20px">
-                  <span class="property">skills</span>: [<span class="string"
-                    >".Net"</span
-                  >, <span class="string">"Java"</span>,
-                  <span class="string">"React"</span>],
-                </div>
-                <div class="code-line" style="margin-left: 20px">
-                  <span class="property">passion</span>:
-                  <span class="string">"Creating amazing experiences"</span>
-                </div>
-                <div class="code-line">};</div>
-                <div class="code-line"><br /></div>
-                <div class="code-line">
-                  <span class="function">console</span>.<span class="method"
-                    >log</span
-                  >(<span class="variable">developer</span>);
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="hobbies">
-      <div class="container">
-        <div class="section-title reveal-element">
-          <h2>My<span class="gold-line">Passions</span></h2>
-          <p>Hobbies - My interests</p>
-          <br />
-        </div>
-        <div class="hobbies-grid">
-          <div class="hobby-card reveal-element">
-            <div class="hobby-icon">💻 Coding</div>
-            <p>
-              Learning new technologies, contributing to open source projects,
-              and developing my own projects is my greatest passion. Every line
-              of code is a new adventure.
-            </p>
-            <div class="card-shine"></div>
-          </div>
-          <div class="hobby-card reveal-element">
-            <div class="hobby-icon">🔪Cooking</div>
-            <p>
-              Researching and making dishes from different cultures has been a
-              long-standing hobby of mine.
-            </p>
-            <div class="card-shine"></div>
-          </div>
-          <div class="hobby-card reveal-element">
-            <div class="hobby-icon">🎵 Music</div>
-            <p>
-              I enjoy listening to lo-fi music while coding and electronic music
-              while working. Music is a source of inspiration and a tool for
-              focus for me..
-            </p>
-            <div class="card-shine"></div>
-          </div>
-          <div class="hobby-card reveal-element">
-            <div class="hobby-icon">📍Discover</div>
-            <h3></h3>
-            <p>
-              Discovering new places and learning are a way of life for me.
-              Staying curious is the key to growth.
-            </p>
-            <div class="card-shine"></div>
-          </div>
-          <div class="hobby-card reveal-element">
-            <div class="hobby-icon">🎬 Movies</div>
-            <p>
-              Science fiction, detective, and psychological films are my
-              favorites. A good story and cinematography always impress me.
-            </p>
-            <div class="card-shine"></div>
-          </div>
-          <div class="hobby-card reveal-element">
-            <div class="hobby-icon">📸Photos</div>
-            <p>
-              Street photography and capturing moments are always good aids to
-              observation.
-            </p>
-            <div class="card-shine"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="interests">
-      <div class="container">
-        <div class="section-title reveal-element">
-          <h2>My <span class="gold-line">Interests</span></h2>
-          <p>Topics that interest me and that I follow</p>
-          <br />
-        </div>
-        <div class="interests-wrapper">
-          <div class="interests-grid">
-            <div class="interest-card-modern reveal-element">
-              <div class="interest-number">01</div>
-              <div class="interest-icon">🤖</div>
-              <h3>Digital Focus</h3>
-              <p>
-                Full-Stack Architecture, Microservices Ecosystem, Automation
-                Solutions, Performance Engineering
-              </p>
-              <div class="card-glow"></div>
-            </div>
-            <div class="interest-card-modern reveal-element">
-              <div class="interest-number">02</div>
-              <div class="interest-icon">⛓️</div>
-              <h3>Web Design</h3>
-              <p>
-                I always prioritize modern web aesthetics and user experience.
-              </p>
-              <div class="card-glow"></div>
-            </div>
-            <div class="interest-card-modern reveal-element">
-              <div class="interest-number">03</div>
-              <div class="interest-icon">🎨</div>
-              <h3>UI/UX Design</h3>
-              <p>
-                I am developing myself in user experience and interface design.
-                Creating minimal, stylish, and functional designs is an art for
-                me.
-              </p>
-              <div class="card-glow"></div>
-            </div>
-            <div class="interest-card-modern reveal-element">
-              <div class="interest-number">04</div>
-              <div class="interest-icon">✨</div>
-              <h3>User Experience</h3>
-              <p>
-                I'm looking for the answer to the question, "Why should I press
-                this button?" My main focus is designing pages that people will
-                enjoy using without difficulty.
-              </p>
-              <div class="card-glow"></div>
-            </div>
-            <div class="interest-card-modern reveal-element">
-              <div class="interest-number">05</div>
-              <div class="interest-icon">🚀</div>
-              <h3>Startup Culture</h3>
-              <p>
-                Listening to entrepreneurship stories and following the startup
-                ecosystem inspires me. Maybe one day I'll start my own startup.
-              </p>
-              <div class="card-glow"></div>
-            </div>
-            <div class="interest-card-modern reveal-element">
-              <div class="interest-number">06</div>
-              <div class="interest-icon">📈</div>
-              <h3>Modern Trends</h3>
-              <p>
-                What's happening around the world, what do new generation
-                websites look like? I constantly look, examine, and blend it
-                with my own style.
-              </p>
-              <div class="card-glow"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <div class="section-title reveal-element">
-          <h2>GitHub <span class="gold-line">Projects</span></h2>
-          <p>Open source projects I'm working on</p>
-        </div>
-        <div id="projectsGrid" class="projects-grid">
-          <div class="project-loading">
-            <div class="loading-spinner"></div>
-            <p>Projects loading...</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-container">
-          <div class="contact-info reveal-element">
-            <h2>Let's Stay in Touch</h2>
-            <p>
-              You can contact me to discuss projects, collaborate, or just say
-              hello. I'm always open to meeting new people!
-            </p>
-            <br />
-            <div class="social-grid">
-              <a
-                href="https://www.instagram.com/ozancan4/"
-                class="social-item reveal-element"
-                target="_blank"
-                ><span class="social-icon">📷</span>
-                <h4>Instagram</h4>
-                <span>@ozancan4</span></a
-              >
-              <a
-                href="https://www.linkedin.com/in/ozancandirek-b12177266/"
-                class="social-item reveal-element"
-                target="_blank"
-                ><span class="social-icon">💼</span>
-                <h4>LinkedIn</h4>
-                <span>/ozancandirek</span></a
-              >
-              <a
-                href="https://github.com/OzancanDirek"
-                class="social-item reveal-element"
-                target="_blank"
-                ><span class="social-icon">💻</span>
-                <h4>GitHub</h4>
-                <span>@OzancanDirek</span></a
-              >
-              <a
-                href="mailto:ozandirek820@gmail.com"
-                class="social-item reveal-element"
-                ><span class="social-icon">✉️</span>
-                <h4>E mail</h4>
-                <span>ozandirek820@gmail.com</span></a
-              >
-            </div>
-          </div>
-          <div class="contact-form reveal-element">
-            <form
-              id="contactForm"
-              action="https://formspree.io/f/xwvnpyqe"
-              method="POST"
-            >
-              <div class="form-group">
-                <label for="name">Name</label
-                ><input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  placeholder="What's your name?"
-                />
-              </div>
-              <div class="form-group">
-                <label for="email">E mail</label
-                ><input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  placeholder="Your E mail adress"
-                />
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label
-                ><textarea
-                  id="message"
-                  name="message"
-                  required
-                  placeholder="What do you want to say?"
-                ></textarea>
-              </div>
-              <button type="submit" class="submit-btn">
-                <span>Submit</span>
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <script src="js/script.js"></script>
-  </body>
+<section id="experience" class="wrap split">
+<h2>Experience</h2>
+<div><div class="job"><h3>Software development intern, HDI Sigorta</h3><p class="date">July to September 2026</p><ul><li>Worked on Hasar360, an AI-assisted claims platform: backend development, OCR document analysis, risk scoring and local LLM integration with Ollama.</li><li>Built RevisionGuard, which tracks document revision dates, processes Excel data and sends reminder emails on a schedule.</li><li>Restructured the approval system from my first internship along Clean Architecture lines.</li></ul></div><div class="job"><h3>Software development intern, HDI Sigorta</h3><p class="date">July to September 2025</p><ul><li>Built a document management system with file versioning, role-based approval and email notifications, using ASP.NET Core 8 and React.</li><li>Built a service monitor that logs requests and errors, and sends an email when a service goes down, using Spring Boot and Redis.</li></ul></div></div>
+</section>
+<section class="wrap split">
+<h2>Education</h2>
+<div><div class="school"><h3>Işık University</h3><p>Management Information Systems</p><p class="date">2022 to 2027</p></div><div class="school"><h3>Anadolu University</h3><p>Business Administration, BA</p><p class="date">2023 to 2028</p></div></div>
+</section>
+<section id="skills" class="wrap split">
+<h2>Skills</h2>
+<dl><div><dt>Backend</dt><dd>Java, Spring Boot, Spring Security, Hibernate/JPA, C#, ASP.NET Core, Entity Framework Core</dd></div><div><dt>Frontend</dt><dd>React, JavaScript, HTML, CSS</dd></div><div><dt>Data</dt><dd>PostgreSQL, MySQL, SQL Server, MongoDB, Redis, Elasticsearch</dd></div><div><dt>Architecture</dt><dd>REST APIs, microservices, Clean Architecture, CQRS, SOLID</dd></div><div><dt>Tools</dt><dd>Docker, RabbitMQ, Git, Swagger, Postman</dd></div><div><dt>Languages</dt><dd>Turkish, English (professional), German (beginner)</dd></div></dl>
+</section>
+<section id="contact" class="wrap split">
+<h2>Contact</h2>
+<div><p>The quickest way to reach me is email.</p><p class="mail"><a href="mailto:ozandirek820@gmail.com">ozandirek820@gmail.com</a></p>
+<p class="links"><a href="https://www.linkedin.com/in/ozancan-direk-b12177266/">LinkedIn</a><a href="https://github.com/OzancanDirek">GitHub</a></p></div>
+</section>
+</main>
+</body>
 </html>

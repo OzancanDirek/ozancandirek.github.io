@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ozancan Direk, yazılım geliştirici</title>
+<meta name="description" content="İstanbul’da Java, Spring Boot, .NET ve React ile çalışan yazılım geliştirici. HDI Sigorta’da iki dönem staj.">
+<meta property="og:title" content="Ozancan Direk, yazılım geliştirici">
+<meta property="og:description" content="İstanbul’da Java, Spring Boot, .NET ve React ile çalışan yazılım geliştirici. HDI Sigorta’da iki dönem staj.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ozancandirek.github.io/tr/">
+<link rel="alternate" hreflang="en" href="https://ozancandirek.github.io/">
+<link rel="alternate" hreflang="tr" href="https://ozancandirek.github.io/tr/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="wrap top">
+<nav><a href="#work">Projeler</a><a href="#experience">Deneyim</a><a href="#skills">Yetkinlikler</a><a href="#contact">İletişim</a></nav>
+<a class="lang" href="../" lang="en" hreflang="en">English</a>
+</header>
+<main id="main">
+<section class="wrap intro">
+<h1>Ozancan Direk</h1>
+<p class="lead">İstanbul’da yaşayan bir yazılım geliştiriciyim. Java ve .NET ile backend sistemleri, React ile de bunların arayüzlerini geliştiriyorum.</p>
+<p class="sub">Işık Üniversitesi Yönetim Bilişim Sistemleri son sınıf öğrencisiyim, HDI Sigorta’da iki dönem staj yaptım. Junior backend veya full stack pozisyonu arıyorum.</p>
+<p class="links"><a href="mailto:ozandirek820@gmail.com">ozandirek820@gmail.com</a><a href="https://github.com/OzancanDirek">GitHub</a><a href="https://www.linkedin.com/in/ozancan-direk-b12177266/">LinkedIn</a></p>
+</section>
+
+<section id="work" class="wrap">
+<h2>Öne çıkan projeler</h2>
+<article class="project">
+<div class="text"><h3>Akıllı Sigorta Platformu</h3><p>Bir hasar başvurusu geldiğinde birinin doğru belgelerin yüklendiğini ve içeriklerinin tutarlı olduğunu kontrol etmesi gerekir. Bu platform o ilk kontrolü üstlenir.</p><p>Test ederken URL’deki bir ID’yi değiştirip başkasına atanmış bir dosyayı açabildiğimi gördüm. Açığı controller, service ve repository katmanlarında sahiplik kontrolü yaparak kapattım.</p>
+<p class="stack">Java, Spring Boot, PostgreSQL, Elasticsearch, MinIO, Tesseract, React</p><p class="links"><a href="https://github.com/OzancanDirek/Smart-Insurance-Platform">Kaynak kod</a></p></div>
+<div class="figure panel"><h4>Bir belge yüklendiğinde ne olur?</h4>
+<ol class="steps"><li><b>Sakla</b><span>Dosya, üretilen bir adla MinIO’ya kaydedilir.</span></li><li><b>Oku</b><span>Tesseract belgedeki metni çıkarır.</span></li><li><b>Sınıflandır</b><span>Belge türü metne göre belirlenir.</span></li><li><b>Puanla</b><span>Boş metin, çok kısa metin ve mükerrer belge risk puanını artırır.</span></li><li><b>İndeksle</b><span>Metin Elasticsearch’te aranabilir hale gelir.</span></li></ol>
+<h4>Başvuru durumu</h4><ol class="status"><li>Taslak</li><li>Beklemede</li><li>İncelemede</li><li>Onaylandı veya reddedildi</li></ol></div>
+</article>
+<article class="project">
+<div class="text"><h3>Aegis</h3><p>Deprem sonrasında yardımların koordinasyon eksikliği yüzünden aksadığını görünce geliştirmeye başladığım afet koordinasyon sistemi. Yardım taleplerini, gönüllüleri, ekipleri ve depo stoklarını tek yerde toplar.</p><p>Her rolün kendi paneli vardır, yapılan her işlem denetim kaydına yazılır, risk haritası da Kandilli Rasathanesi’nden canlı deprem verisi gösterir. Backend tarafında 70’ten fazla REST endpoint bulunur.</p>
+<p class="stack">Java 21, Spring Boot, MySQL, React, Leaflet</p><p class="links"><a href="https://github.com/OzancanDirek/AegisBackend">Backend kodu</a><a href="https://github.com/OzancanDirek/AegisFrontend">Frontend kodu</a></p></div>
+<figure class="figure"><a href="../img/aegis-map.jpg"><img src="../img/aegis-map.jpg" width="1389" height="734" loading="lazy" alt="İllerin deprem riskine göre renklendirildiği Aegis Türkiye haritası ve Malatya bilgi paneli"></a><figcaption>Risk haritası. Panelde seçilen il görünür, burada Malatya.</figcaption></figure>
+</article>
+<article class="project">
+<div class="text"><h3>MultiShop</h3><p>API gateway arkasında çalışan sekiz servise bölünmüş bir e-ticaret sistemi. Servislerin nasıl ayrıldığını ve birbirleriyle nasıl konuştuğunu öğrenmek için Murat Yücedağ’ın 56 saatlik eğitimini takip ederek geliştirdim.</p><p>Servisler ihtiyaçlarına uygun veritabanını kullanır. Sipariş servisi Onion Architecture ve CQRS ile yazıldı.</p>
+<p class="stack">ASP.NET Core, Docker, RabbitMQ, SignalR, IdentityServer</p><p class="links"><a href="https://github.com/OzancanDirek/MultiShop-">Kaynak kod</a></p></div>
+<div class="figure panel"><h4>İstekler tek bir gateway üzerinden girer</h4><p class="gateway">Ocelot API gateway</p>
+<ul class="services"><li><b>Katalog</b><span>MongoDB</span></li><li><b>Sepet</b><span>Redis</span></li><li><b>Sipariş</b><span>SQL Server, CQRS</span></li><li><b>İndirim</b><span>SQL Server, Dapper</span></li><li><b>Kargo</b><span>SQL Server</span></li><li><b>Yorum</b><span>SQL Server</span></li><li><b>Ödeme</b><span>Web API</span></li><li><b>Mesaj</b><span>PostgreSQL</span></li></ul></div>
+</article>
+<h3 class="more">Diğer projeler</h3>
+<ul class="small"><li><h4>Randevia</h4><p>Kullandığı sistem sürekli donan berberim için yazdığım randevu sistemi. Gerçek bir işletme için canlıya aldığım ilk ürün.</p><p class="stack">Java, Spring Boot, React, MySQL</p><p class="links"><a href="https://github.com/OzancanDirek/hairstyle-appointment-backend">Backend kodu</a><a href="https://github.com/OzancanDirek/hairstyle-appointment-web">Frontend kodu</a></p></li><li><h4>QR kodlu sipariş yönetimi</h4><p>Müşteri masadaki kodu okutup sipariş verir. Sipariş, sayfa yenilenmeden restoranın ekranına düşer.</p><p class="stack">ASP.NET Core, SignalR, EF Core, SQL Server</p><p class="links"><a href="https://github.com/OzancanDirek/SignalRQRMenu">Kaynak kod</a></p></li><li><h4>Mobil oyunlar</h4><p>Bossy Blobs ve Revelora gibi kendi oyunlarımı geliştirip yayınlıyorum.</p><p class="stack">iOS</p></li></ul>
+</section>
+
+<section id="experience" class="wrap split">
+<h2>Deneyim</h2>
+<div><div class="job"><h3>Yazılım geliştirme stajyeri, HDI Sigorta</h3><p class="date">Temmuz – Eylül 2026</p><ul><li>Yapay zekâ destekli hasar platformu Hasar360’ta backend geliştirme, OCR ile belge analizi, risk skorlama ve Ollama ile yerel LLM entegrasyonu üzerine çalıştım.</li><li>Doküman revizyon tarihlerini takip eden, Excel verisi işleyen ve zamanlanmış hatırlatma e-postaları gönderen RevisionGuard’ı geliştirdim.</li><li>İlk stajımda yazdığım onay sistemini Clean Architecture’a göre yeniden yapılandırdım.</li></ul></div><div class="job"><h3>Yazılım geliştirme stajyeri, HDI Sigorta</h3><p class="date">Temmuz – Eylül 2025</p><ul><li>ASP.NET Core 8 ve React ile dosya versiyonlama, rol bazlı onay ve e-posta bildirimi içeren bir dosya yönetim sistemi geliştirdim.</li><li>Spring Boot ve Redis ile istek ve hataları kaydeden, bir servis durduğunda e-posta gönderen bir izleme sistemi geliştirdim.</li></ul></div></div>
+</section>
+<section class="wrap split">
+<h2>Eğitim</h2>
+<div><div class="school"><h3>Işık Üniversitesi</h3><p>Yönetim Bilişim Sistemleri</p><p class="date">2022 – 2027</p></div><div class="school"><h3>Anadolu Üniversitesi</h3><p>İşletme, lisans</p><p class="date">2023 – 2028</p></div></div>
+</section>
+<section id="skills" class="wrap split">
+<h2>Yetkinlikler</h2>
+<dl><div><dt>Backend</dt><dd>Java, Spring Boot, Spring Security, Hibernate/JPA, C#, ASP.NET Core, Entity Framework Core</dd></div><div><dt>Frontend</dt><dd>React, JavaScript, HTML, CSS</dd></div><div><dt>Veri</dt><dd>PostgreSQL, MySQL, SQL Server, MongoDB, Redis, Elasticsearch</dd></div><div><dt>Mimari</dt><dd>REST API, mikroservis, Clean Architecture, CQRS, SOLID</dd></div><div><dt>Araçlar</dt><dd>Docker, RabbitMQ, Git, Swagger, Postman</dd></div><div><dt>Diller</dt><dd>Türkçe, İngilizce (profesyonel), Almanca (başlangıç)</dd></div></dl>
+</section>
+<section id="contact" class="wrap split">
+<h2>İletişim</h2>
+<div><p>Bana en hızlı e-posta ile ulaşabilirsiniz.</p><p class="mail"><a href="mailto:ozandirek820@gmail.com">ozandirek820@gmail.com</a></p>
+<p class="links"><a href="https://www.linkedin.com/in/ozancan-direk-b12177266/">LinkedIn</a><a href="https://github.com/OzancanDirek">GitHub</a></p></div>
+</section>
+</main>
+</body>
+</html>
