@@ -23,10 +23,11 @@
 </header>
 <main id="main">
 <section class="wrap intro">
-<h1>Ozancan Direk</h1>
+<div><h1>Ozancan Direk</h1>
 <p class="lead">I’m a software developer in Istanbul. I build backend systems with Java and .NET, and the React interfaces that sit on top of them.</p>
 <p class="sub">Final-year Management Information Systems student at Işık University, with two internships at HDI Sigorta. Looking for a junior backend or full stack role.</p>
-<p class="links"><a href="mailto:ozandirek820@gmail.com">ozandirek820@gmail.com</a><a href="https://github.com/OzancanDirek">GitHub</a><a href="https://www.linkedin.com/in/ozancan-direk-b12177266/">LinkedIn</a></p>
+<p class="links"><a href="mailto:ozandirek820@gmail.com">ozandirek820@gmail.com</a><a href="https://github.com/OzancanDirek">GitHub</a><a href="https://www.linkedin.com/in/ozancan-direk-b12177266/">LinkedIn</a></p></div>
+<figure><a href="#aegis"><img src="img/aegis-map.jpg" width="1009" height="686" alt="Map of Türkiye with each province coloured by earthquake risk and the latest earthquake marked in Malatya"></a><figcaption>Earthquake risk map from Aegis, a disaster coordination system I built</figcaption></figure>
 </section>
 
 <section id="work" class="wrap">
@@ -38,10 +39,15 @@
 <ol class="steps"><li><b>Store</b><span>The file goes to MinIO under a generated name.</span></li><li><b>Read</b><span>Tesseract extracts the text.</span></li><li><b>Classify</b><span>The text decides the document type.</span></li><li><b>Score</b><span>Empty text, very short text and duplicates raise the risk score.</span></li><li><b>Index</b><span>The text becomes searchable in Elasticsearch.</span></li></ol>
 <h4>Claim status</h4><ol class="status"><li>Draft</li><li>Pending</li><li>In review</li><li>Approved or rejected</li></ol></div>
 </article>
-<article class="project">
+<article class="project" id="aegis">
 <div class="text"><h3>Aegis</h3><p>A disaster relief coordination system I started after seeing how poor coordination slowed relief following earthquakes in Türkiye. It brings aid requests, volunteers, teams and warehouse stock into one place.</p><p>Each role gets its own dashboard, every operation is written to an audit log, and the risk map shows live earthquake data from the Kandilli Observatory. The backend exposes more than 70 REST endpoints.</p>
 <p class="stack">Java 21, Spring Boot, MySQL, React, Leaflet</p><p class="links"><a href="https://github.com/OzancanDirek/AegisBackend">Backend code</a><a href="https://github.com/OzancanDirek/AegisFrontend">Frontend code</a></p></div>
-<figure class="figure"><a href="img/aegis-map.jpg"><img src="img/aegis-map.jpg" width="1389" height="734" loading="lazy" alt="Aegis risk map of Türkiye with provinces coloured by earthquake risk and a panel for Malatya"></a><figcaption>The risk map. The panel shows the selected province, here Malatya.</figcaption></figure>
+<figure class="figure"><a href="img/aegis-dashboard.jpg"><img src="img/aegis-dashboard.jpg" width="1389" height="734" loading="lazy" alt="Aegis admin dashboard showing active requests, available volunteers, tasks and critical stock"></a><figcaption>The admin dashboard, with aid requests and tasks.</figcaption></figure>
+</article>
+<article class="project">
+<div class="text"><h3>Randevia</h3><p>My barber’s booking software kept freezing, so I wrote him a new one. It was the first product I took live for a real business.</p><p>Customers pick a service, a barber and a time, and confirm their phone number with a code. The shop manages appointments, staff, prices and daily earnings from its own panel.</p>
+<p class="stack">Java, Spring Boot, MySQL, React, Firebase</p><p class="links"><a href="https://github.com/OzancanDirek/hairstyle-appointment-backend">Backend code</a><a href="https://github.com/OzancanDirek/hairstyle-appointment-web">Frontend code</a></p></div>
+<figure class="figure"><a href="img/randevia.jpg"><img src="img/randevia.jpg" width="1440" height="900" loading="lazy" alt="Randevia appointment list with customer names, times, barbers and services"></a><figcaption>The shop’s appointment list, shown with sample data.</figcaption></figure>
 </article>
 <article class="project">
 <div class="text"><h3>MultiShop</h3><p>An e-commerce system split into eight services behind an API gateway. I built it while following a 56-hour course by Murat Yücedağ, to learn how services are separated and how they talk to each other.</p><p>Services use the database that suits them, and the order service follows Onion Architecture with CQRS.</p>
@@ -50,7 +56,7 @@
 <ul class="services"><li><b>Catalog</b><span>MongoDB</span></li><li><b>Basket</b><span>Redis</span></li><li><b>Order</b><span>SQL Server, CQRS</span></li><li><b>Discount</b><span>SQL Server, Dapper</span></li><li><b>Cargo</b><span>SQL Server</span></li><li><b>Comment</b><span>SQL Server</span></li><li><b>Payment</b><span>Web API</span></li><li><b>Message</b><span>PostgreSQL</span></li></ul></div>
 </article>
 <h3 class="more">Also built</h3>
-<ul class="small"><li><h4>Randevia</h4><p>Appointment system written for my barber, whose old one kept freezing. It was the first product I took live for a real business.</p><p class="stack">Java, Spring Boot, React, MySQL</p><p class="links"><a href="https://github.com/OzancanDirek/hairstyle-appointment-backend">Backend code</a><a href="https://github.com/OzancanDirek/hairstyle-appointment-web">Frontend code</a></p></li><li><h4>QR order management</h4><p>Guests order from the table by scanning a code. The order appears on the restaurant’s screen without a page refresh.</p><p class="stack">ASP.NET Core, SignalR, EF Core, SQL Server</p><p class="links"><a href="https://github.com/OzancanDirek/SignalRQRMenu">Source code</a></p></li><li><h4>Mobile games</h4><p>I develop and publish my own games, including Bossy Blobs and Revelora.</p><p class="stack">iOS</p></li></ul>
+<ul class="small"><li><h4>QR order management</h4><p>Guests order from the table by scanning a code. The order appears on the restaurant’s screen without a page refresh.</p><p class="stack">ASP.NET Core, SignalR, EF Core, SQL Server</p><p class="links"><a href="https://github.com/OzancanDirek/SignalRQRMenu">Source code</a></p></li><li><h4>Mobile games</h4><p>I develop and publish my own games, including Bossy Blobs and Revelora.</p><p class="stack">iOS</p></li></ul>
 </section>
 
 <section id="experience" class="wrap split">

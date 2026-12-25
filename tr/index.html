@@ -23,10 +23,11 @@
 </header>
 <main id="main">
 <section class="wrap intro">
-<h1>Ozancan Direk</h1>
+<div><h1>Ozancan Direk</h1>
 <p class="lead">İstanbul’da yaşayan bir yazılım geliştiriciyim. Java ve .NET ile backend sistemleri, React ile de bunların arayüzlerini geliştiriyorum.</p>
 <p class="sub">Işık Üniversitesi Yönetim Bilişim Sistemleri son sınıf öğrencisiyim, HDI Sigorta’da iki dönem staj yaptım. Junior backend veya full stack pozisyonu arıyorum.</p>
-<p class="links"><a href="mailto:ozandirek820@gmail.com">ozandirek820@gmail.com</a><a href="https://github.com/OzancanDirek">GitHub</a><a href="https://www.linkedin.com/in/ozancan-direk-b12177266/">LinkedIn</a></p>
+<p class="links"><a href="mailto:ozandirek820@gmail.com">ozandirek820@gmail.com</a><a href="https://github.com/OzancanDirek">GitHub</a><a href="https://www.linkedin.com/in/ozancan-direk-b12177266/">LinkedIn</a></p></div>
+<figure><a href="#aegis"><img src="../img/aegis-map.jpg" width="1009" height="686" alt="İllerin deprem riskine göre renklendirildiği ve son depremin Malatya’da işaretlendiği Türkiye haritası"></a><figcaption>Geliştirdiğim afet koordinasyon sistemi Aegis’in deprem risk haritası</figcaption></figure>
 </section>
 
 <section id="work" class="wrap">
@@ -38,10 +39,15 @@
 <ol class="steps"><li><b>Sakla</b><span>Dosya, üretilen bir adla MinIO’ya kaydedilir.</span></li><li><b>Oku</b><span>Tesseract belgedeki metni çıkarır.</span></li><li><b>Sınıflandır</b><span>Belge türü metne göre belirlenir.</span></li><li><b>Puanla</b><span>Boş metin, çok kısa metin ve mükerrer belge risk puanını artırır.</span></li><li><b>İndeksle</b><span>Metin Elasticsearch’te aranabilir hale gelir.</span></li></ol>
 <h4>Başvuru durumu</h4><ol class="status"><li>Taslak</li><li>Beklemede</li><li>İncelemede</li><li>Onaylandı veya reddedildi</li></ol></div>
 </article>
-<article class="project">
+<article class="project" id="aegis">
 <div class="text"><h3>Aegis</h3><p>Deprem sonrasında yardımların koordinasyon eksikliği yüzünden aksadığını görünce geliştirmeye başladığım afet koordinasyon sistemi. Yardım taleplerini, gönüllüleri, ekipleri ve depo stoklarını tek yerde toplar.</p><p>Her rolün kendi paneli vardır, yapılan her işlem denetim kaydına yazılır, risk haritası da Kandilli Rasathanesi’nden canlı deprem verisi gösterir. Backend tarafında 70’ten fazla REST endpoint bulunur.</p>
 <p class="stack">Java 21, Spring Boot, MySQL, React, Leaflet</p><p class="links"><a href="https://github.com/OzancanDirek/AegisBackend">Backend kodu</a><a href="https://github.com/OzancanDirek/AegisFrontend">Frontend kodu</a></p></div>
-<figure class="figure"><a href="../img/aegis-map.jpg"><img src="../img/aegis-map.jpg" width="1389" height="734" loading="lazy" alt="İllerin deprem riskine göre renklendirildiği Aegis Türkiye haritası ve Malatya bilgi paneli"></a><figcaption>Risk haritası. Panelde seçilen il görünür, burada Malatya.</figcaption></figure>
+<figure class="figure"><a href="../img/aegis-dashboard.jpg"><img src="../img/aegis-dashboard.jpg" width="1389" height="734" loading="lazy" alt="Aktif talepleri, müsait gönüllüleri, görevleri ve kritik stoğu gösteren Aegis yönetici paneli"></a><figcaption>Yardım taleplerini ve görevleri gösteren yönetici paneli.</figcaption></figure>
+</article>
+<article class="project">
+<div class="text"><h3>Randevia</h3><p>Berberimin kullandığı randevu sistemi sürekli donuyordu, ona yenisini yazdım. Gerçek bir işletme için canlıya aldığım ilk ürün oldu.</p><p>Müşteri hizmeti, çalışanı ve saati seçer, telefon numarasını kodla doğrular. İşletme randevuları, çalışanları, fiyatları ve günlük kazancını kendi panelinden yönetir.</p>
+<p class="stack">Java, Spring Boot, MySQL, React, Firebase</p><p class="links"><a href="https://github.com/OzancanDirek/hairstyle-appointment-backend">Backend kodu</a><a href="https://github.com/OzancanDirek/hairstyle-appointment-web">Frontend kodu</a></p></div>
+<figure class="figure"><a href="../img/randevia.jpg"><img src="../img/randevia.jpg" width="1440" height="900" loading="lazy" alt="Müşteri, saat, çalışan ve hizmet bilgilerini gösteren Randevia randevu listesi"></a><figcaption>İşletmenin randevu listesi, örnek verilerle.</figcaption></figure>
 </article>
 <article class="project">
 <div class="text"><h3>MultiShop</h3><p>API gateway arkasında çalışan sekiz servise bölünmüş bir e-ticaret sistemi. Servislerin nasıl ayrıldığını ve birbirleriyle nasıl konuştuğunu öğrenmek için Murat Yücedağ’ın 56 saatlik eğitimini takip ederek geliştirdim.</p><p>Servisler ihtiyaçlarına uygun veritabanını kullanır. Sipariş servisi Onion Architecture ve CQRS ile yazıldı.</p>
@@ -50,7 +56,7 @@
 <ul class="services"><li><b>Katalog</b><span>MongoDB</span></li><li><b>Sepet</b><span>Redis</span></li><li><b>Sipariş</b><span>SQL Server, CQRS</span></li><li><b>İndirim</b><span>SQL Server, Dapper</span></li><li><b>Kargo</b><span>SQL Server</span></li><li><b>Yorum</b><span>SQL Server</span></li><li><b>Ödeme</b><span>Web API</span></li><li><b>Mesaj</b><span>PostgreSQL</span></li></ul></div>
 </article>
 <h3 class="more">Diğer projeler</h3>
-<ul class="small"><li><h4>Randevia</h4><p>Kullandığı sistem sürekli donan berberim için yazdığım randevu sistemi. Gerçek bir işletme için canlıya aldığım ilk ürün.</p><p class="stack">Java, Spring Boot, React, MySQL</p><p class="links"><a href="https://github.com/OzancanDirek/hairstyle-appointment-backend">Backend kodu</a><a href="https://github.com/OzancanDirek/hairstyle-appointment-web">Frontend kodu</a></p></li><li><h4>QR kodlu sipariş yönetimi</h4><p>Müşteri masadaki kodu okutup sipariş verir. Sipariş, sayfa yenilenmeden restoranın ekranına düşer.</p><p class="stack">ASP.NET Core, SignalR, EF Core, SQL Server</p><p class="links"><a href="https://github.com/OzancanDirek/SignalRQRMenu">Kaynak kod</a></p></li><li><h4>Mobil oyunlar</h4><p>Bossy Blobs ve Revelora gibi kendi oyunlarımı geliştirip yayınlıyorum.</p><p class="stack">iOS</p></li></ul>
+<ul class="small"><li><h4>QR kodlu sipariş yönetimi</h4><p>Müşteri masadaki kodu okutup sipariş verir. Sipariş, sayfa yenilenmeden restoranın ekranına düşer.</p><p class="stack">ASP.NET Core, SignalR, EF Core, SQL Server</p><p class="links"><a href="https://github.com/OzancanDirek/SignalRQRMenu">Kaynak kod</a></p></li><li><h4>Mobil oyunlar</h4><p>Bossy Blobs ve Revelora gibi kendi oyunlarımı geliştirip yayınlıyorum.</p><p class="stack">iOS</p></li></ul>
 </section>
 
 <section id="experience" class="wrap split">

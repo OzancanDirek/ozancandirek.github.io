@@ -3,7 +3,7 @@
 :root{--ink:#18232c;--soft:#51606b;--line:#cdd6da;--ground:#edf2f3;--petrol:#0b5563}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 1.0625rem/1.6 "Libre Franklin",Arial,sans-serif;color:var(--ink);background:#fff}
+body{font:400 1.0625rem/1.6 "Libre Franklin",Arial,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 .wrap{max-width:71rem;margin:0 auto;padding-inline:1.5rem}
 a{color:var(--petrol);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
@@ -24,9 +24,11 @@ h4{font-size:1rem;font-weight:650;line-height:1.4}
 .top a:hover{text-decoration:underline}
 .top .lang{color:var(--petrol)}
 
-.intro{padding-block:clamp(3.5rem,9vw,7rem) clamp(4rem,9vw,6.5rem)}
-.intro h1{font-size:clamp(2.75rem,8vw,5.25rem);font-weight:700;letter-spacing:-.035em;line-height:1}
-.lead{font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.4;max-width:43rem;margin-top:1.75rem;text-wrap:pretty}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 4rem;align-items:center;padding-block:clamp(2rem,4vw,3.5rem) clamp(4rem,8vw,6rem)}
+.intro figure{margin-right:calc(-1.5rem - max(0px,(100vw - 71rem)/2))}
+.intro img{height:clamp(20rem,60vh,36rem);object-fit:cover}
+.intro h1{font-size:clamp(2.75rem,6.4vw,4.75rem);font-weight:700;letter-spacing:-.035em;line-height:1}
+.lead{font-size:clamp(1.25rem,2.2vw,1.5rem);line-height:1.42;max-width:43rem;margin-top:1.75rem;text-wrap:pretty}
 .sub{max-width:38rem;margin-top:1.25rem;color:var(--soft)}
 .intro .links{margin-top:1.75rem}
 
@@ -52,7 +54,7 @@ figcaption{margin-top:.6rem}
 .services span{display:block;color:var(--soft);font-size:.875rem}
 
 .more{padding-top:1.5rem;border-top:1px solid var(--line)}
-.small{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 3rem;margin-top:1.25rem;padding-bottom:5rem}
+.small{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem 4rem;margin-top:1.25rem;padding-bottom:5rem}
 .small p{margin-top:.5rem}
 
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,12fr);gap:1.25rem 3rem;padding-block:0 4.5rem}
@@ -69,7 +71,10 @@ dt{font-weight:600}
 .mail{font-size:clamp(1.3rem,3.6vw,2rem);font-weight:600;letter-spacing:-.015em;margin:.5rem 0 1rem;overflow-wrap:anywhere}
 
 @media(max-width:56rem){
- .project,.split{grid-template-columns:minmax(0,1fr)}
+ .intro,.project,.split{grid-template-columns:minmax(0,1fr)}
+ .intro figure{margin-inline:-1.5rem}
+ .intro img{height:auto}
+ .intro figcaption{padding-inline:1.5rem}
  .small{grid-template-columns:1fr}
  .split{gap:1.25rem}
 }
