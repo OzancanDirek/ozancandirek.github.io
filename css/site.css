@@ -1,10 +1,10 @@
 @font-face{font-family:"Libre Franklin";src:url(../fonts/libre-franklin-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:"Libre Franklin";src:url(../fonts/libre-franklin-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
-:root{--ink:#18232c;--soft:#51606b;--line:#cdd6da;--ground:#edf2f3;--petrol:#0b5563}
+:root{--ink:#18232c;--soft:#51606b;--line:#cdd6da;--ground:#edf2f3;--petrol:#0b5563;--cols:minmax(0,5fr) minmax(0,7fr);--gap:4rem}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 1.0625rem/1.6 "Libre Franklin",Arial,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
-.wrap{max-width:71rem;margin:0 auto;padding-inline:1.5rem}
+body{font:400 1.0625rem/1.6 "Libre Franklin",Arial,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:78rem;margin:0 auto;padding-inline:1.5rem}
 a{color:var(--petrol);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
@@ -24,16 +24,14 @@ h4{font-size:1rem;font-weight:650;line-height:1.4}
 .top a:hover{text-decoration:underline}
 .top .lang{color:var(--petrol)}
 
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 4rem;align-items:center;padding-block:clamp(2rem,4vw,3.5rem) clamp(4rem,8vw,6rem)}
-.intro figure{margin-right:calc(-1.5rem - max(0px,(100vw - 71rem)/2))}
-.intro img{height:clamp(20rem,60vh,36rem);object-fit:cover}
-.intro h1{font-size:clamp(2.75rem,6.4vw,4.75rem);font-weight:700;letter-spacing:-.035em;line-height:1}
-.lead{font-size:clamp(1.25rem,2.2vw,1.5rem);line-height:1.42;max-width:43rem;margin-top:1.75rem;text-wrap:pretty}
+.intro{display:grid;grid-template-columns:var(--cols);gap:2rem var(--gap);align-items:center;padding-block:clamp(2rem,5vw,4.5rem) clamp(3.5rem,6vw,5.5rem)}
+.intro h1{font-size:clamp(2.75rem,5vw,4rem);font-weight:700;letter-spacing:-.035em;line-height:1}
+.lead{font-size:clamp(1.2rem,2vw,1.4rem);line-height:1.45;margin-top:1.25rem;text-wrap:pretty}
 .sub{max-width:38rem;margin-top:1.25rem;color:var(--soft)}
 .intro .links{margin-top:1.75rem}
 
 #work>h2{padding-top:1.25rem;border-top:3px solid var(--ink)}
-.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;padding-block:3rem}
+.project{display:grid;grid-template-columns:var(--cols);gap:2rem var(--gap);padding-block:3.5rem}
 .project+.project{border-top:1px solid var(--line)}
 .project h3{font-size:1.625rem}
 .text p{margin-top:1rem}
@@ -53,11 +51,11 @@ figcaption{margin-top:.6rem}
 .services li{position:relative;padding:1.5rem 0 .25rem .8rem;border-left:2px solid var(--petrol);line-height:1.4}
 .services span{display:block;color:var(--soft);font-size:.875rem}
 
-.more{padding-top:1.5rem;border-top:1px solid var(--line)}
-.small{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem 4rem;margin-top:1.25rem;padding-bottom:5rem}
-.small p{margin-top:.5rem}
+.other h3{font-size:1.25rem}
+.small li+li{margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+.small p{margin-top:.4rem}
 
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,12fr);gap:1.25rem 3rem;padding-block:0 4.5rem}
+.split{display:grid;grid-template-columns:var(--cols);gap:1.25rem var(--gap);padding-block:0 4.5rem}
 .split::before{content:"";grid-column:1/-1;border-top:3px solid var(--ink)}
 .job+.job,.school+.school{margin-top:2.25rem}
 .job ul{margin-top:.75rem;max-width:42rem}
@@ -72,10 +70,6 @@ dt{font-weight:600}
 
 @media(max-width:56rem){
  .intro,.project,.split{grid-template-columns:minmax(0,1fr)}
- .intro figure{margin-inline:-1.5rem}
- .intro img{height:auto}
- .intro figcaption{padding-inline:1.5rem}
- .small{grid-template-columns:1fr}
  .split{gap:1.25rem}
 }
 @media(max-width:34rem){
